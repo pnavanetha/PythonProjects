@@ -1,19 +1,9 @@
-# This is a sample Python script.
+from utilities.dynamic_data import generate_test_data
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+data = generate_test_data()
 
-import cryptography
+print("Generated Test Data")
+print("--------------------")
 
-print("Python Project Euler")
-print("cryptography version: ", cryptography.__version__)
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
-
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+for key, value in data.items():
+    print(f"{key}: {value}")
