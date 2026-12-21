@@ -5,38 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0aa8bd63-f742-4eda-808f-c4da6f63f7cd" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/TEJ_Project.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/config/config.ini" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/config/master_config.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/config/settings.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/account_producer_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/agent_of_record_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/base_master_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/base_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/dashboard_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/login_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/master_navigation_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/master_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/payee_code_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pytest.ini" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test_data/login_data.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test_data/master_data.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/conftest.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/test_account_producer.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/test_agent_of_record.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/test_all_masters_navigations.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/test_login.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/test_payee_code.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/utilities/dynamic_data.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/utilities/logger.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/utilities/read_config.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/utilities/test_data_reader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/payee_code_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/pages/payee_code_page.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -64,26 +34,26 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python tests.Python tests for test_agent_of_record.test_add_agent_of_record.executor&quot;: &quot;Run&quot;,
-    &quot;Python tests.Python tests for test_all_masters.test_open_master_screen.executor&quot;: &quot;Run&quot;,
-    &quot;Python tests.Python tests for test_login.test_login_page_load.executor&quot;: &quot;Run&quot;,
-    &quot;Python tests.Python tests for test_login.test_valid_login.executor&quot;: &quot;Run&quot;,
-    &quot;Python tests.Python tests for test_master_navigation.test_open_master_screen.executor&quot;: &quot;Run&quot;,
-    &quot;Python tests.Python tests for test_payee_code.test_payee_code_crud.executor&quot;: &quot;Run&quot;,
-    &quot;Python tests.Python tests in test_login.py.executor&quot;: &quot;Run&quot;,
-    &quot;Python.account_producer_page.executor&quot;: &quot;Run&quot;,
-    &quot;Python.main (1).executor&quot;: &quot;Run&quot;,
-    &quot;Python.main.executor&quot;: &quot;Run&quot;,
-    &quot;Python.settings.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python tests.Python tests for test_agent_of_record.test_add_agent_of_record.executor": "Run",
+    "Python tests.Python tests for test_all_masters.test_open_master_screen.executor": "Run",
+    "Python tests.Python tests for test_login.test_login_page_load.executor": "Run",
+    "Python tests.Python tests for test_login.test_valid_login.executor": "Run",
+    "Python tests.Python tests for test_master_navigation.test_open_master_screen.executor": "Run",
+    "Python tests.Python tests for test_payee_code.test_payee_code_crud.executor": "Run",
+    "Python tests.Python tests in test_login.py.executor": "Run",
+    "Python.account_producer_page.executor": "Run",
+    "Python.main (1).executor": "Run",
+    "Python.main.executor": "Run",
+    "Python.settings.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="E:\PythonProjects\TEJ_Project" />
@@ -192,6 +162,17 @@
       <updated>1797413052338</updated>
     </task>
     <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

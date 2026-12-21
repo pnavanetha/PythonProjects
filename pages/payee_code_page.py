@@ -1,3 +1,4 @@
+from operator import contains
 
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
@@ -189,25 +190,18 @@ class PayeeCodePage(BasePage):
 
         print("Payee Code added successfully")
 
-    def verify_payee_code(self, name):
+    def verify_payee_code(self, payee_name):
+        print(f"\nVerifying Payee Code: {payee_name}")
 
-        print(f"\nVerifying Payee Code: {name}")
-
-        # Wait for page/grid to load
-        self.wait.until(
-            EC.presence_of_element_located(self.get_record_name_locator(name))
+        record = self.wait.until(
+            EC.visibility_of_element_located(
+                (By.XPATH, f"//*[contains(text(), '{payee_name}')]")
+            )
         )
-
-        record = self.driver.find_element(
-            *self.get_record_name_locator(name)
-        )
-
         assert record.is_displayed(), (
-            f"Payee Code not visible: {name}"
+            f"Payee code '{payee_name}' not verified"
         )
-
-        print(f"Payee Code verified successfully: {name}")
-
+        print(f"Payee Code verified successfully: {payee_name}")
         return True
 
     def open_payee_code(self, name):
