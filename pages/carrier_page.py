@@ -2,16 +2,12 @@ from operator import contains
 
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
-
+from selenium.webdriver.support.ui import Select
 from pages.base_page import BasePage
 
 
 class CarrierPage(BasePage):
-
-    # --------------------------------
     # LOCATORS
-    # --------------------------------
-
     ADD_BUTTON = (By.ID, "btnAddpcode")
     NAME_FIELD = (By.ID, "CompanyName")
     STATEOFDOMICILE = (By.ID, "StateOfDomicile")
@@ -21,7 +17,11 @@ class CarrierPage(BasePage):
     PHONE = (By.ID, "Phone")
     ADDRESS_FIELD = (By.ID, "Address")
     ADDRESS_CITY_FIELD = (By.ID, "City")
-    ADDRESS_STATE_FIELD = (By.ID, "ddlStateCarrier")
+    ADDRESS_STATE_FIELD = (By.ID, "State")
+    ADDRESS_STATE_DROPDOWN = (
+        By.XPATH,
+        "//div[@id='ddlStateCarrier']//button[contains(@class,'dropdown-toggle')]"
+    )
     ADDRESS_ZIP_FIELD = (By.ID, "ZIP")
     SAVE_BUTTON = (By.ID, "btnCarriersave")
     NOTE_FIELD = (By.ID, "Note")
@@ -89,7 +89,7 @@ class CarrierPage(BasePage):
 
         return (
             By.XPATH,
-            f"//tr[.//span[contains(@class,'payeeCode') "
+            f"//tr[.//span[contains(@class,'carrier') "
             f"and translate(normalize-space(.), "
             f"'abcdefghijklmnopqrstuvwxyz', "
             f"'ABCDEFGHIJKLMNOPQRSTUVWXYZ')='{name.upper()}']]"
@@ -99,7 +99,7 @@ class CarrierPage(BasePage):
 
         return (
             By.XPATH,
-            f"//span[contains(@class,'payeeCode') "
+            f"//span[contains(@class,'carrier') "
             f"and translate(normalize-space(.), "
             f"'abcdefghijklmnopqrstuvwxyz', "
             f"'ABCDEFGHIJKLMNOPQRSTUVWXYZ')='{name.upper()}']"
@@ -116,11 +116,16 @@ class CarrierPage(BasePage):
             EC.visibility_of_element_located(self.NAME_FIELD)
         )
 
-        print("Payee Code form opened")
+        print("Carrier form opened")
 
     def select_state(self, state_value):
 
-        print(f"\nSelecting State: {state_value}")
+        print(f"\nSelecting Address State: {state_value}")
+
+        # Convert full state name to abbreviation
+        selected_value = self.STATE_MAPPING.get(
+            state_value, state_value
+        )
 
         dropdown = self.wait.until(
             EC.presence_of_element_located(
@@ -128,18 +133,42 @@ class CarrierPage(BasePage):
             )
         )
 
-        selected_value = self.STATE_MAPPING.get(
-            state_value, state_value
+        # Verify that the required option exists
+        option_exists = self.driver.execute_script(
+            """
+            const select = arguments[0];
+            const value = arguments[1];
+
+            return Array.from(select.options)
+                .some(option => option.value === value);
+            """,
+            dropdown,
+            selected_value
         )
 
+        assert option_exists, (
+            f"State option not found: {selected_value}"
+        )
+
+        # Select state and notify Bootstrap Select
         self.driver.execute_script(
             """
-            const dropdown = arguments[0];
-            dropdown.value = arguments[1];
+            const select = arguments[0];
+            const value = arguments[1];
 
-            dropdown.dispatchEvent(
-                new Event('change', { bubbles: true })
-            );
+            select.value = value;
+
+            if (window.jQuery &&
+                window.jQuery.fn.selectpicker) {
+
+                window.jQuery(select).selectpicker('val', value);
+
+            } else {
+
+                select.dispatchEvent(
+                    new Event('change', { bubbles: true })
+                );
+            }
             """,
             dropdown,
             selected_value
@@ -153,24 +182,29 @@ class CarrierPage(BasePage):
             f"Actual: {actual_value}"
         )
 
-        print(f"State selected successfully: {selected_value}")
+        print(
+            f"Address State selected successfully: {actual_value}"
+        )
 
-    # --------------------------------
-    # ENTER ACCOUNT PRODUCER DETAILS
-    # --------------------------------
+    def enter_carrier_details(self, data):
 
-    def enter_payeecode_details(self, data):
-
-        print("\nEntering Payee Code details")
+        print("\nEntering Carrier Details")
 
         self.enter_text(self.NAME_FIELD, data["name"])
+        self.enter_text(self.STATEOFDOMICILE, data["statedomicile"])
+        self.enter_text(self.GROUPCODE, data["groupcode"])
+        self.enter_text(self.WEBSITEADDRESS, data["websiteaddress"])
+        self.enter_text(self.PHONE, data["phone"])
 
-        self.enter_text(self.ADDRESS_FIELD,data["address"])
-        self.enter_text(self.ADDRESS_CITY_FIELD,data["city"])
+        self.enter_text(self.ADDRESS_FIELD, data["address"])
+        self.enter_text(self.ADDRESS_CITY_FIELD, data["city"])
+
+        # Select state abbreviation
         self.select_state(data["state"])
-        self.enter_text(self.ADDRESS_ZIP_FIELD,data["zip"])
 
-        print("Payee Code details entered successfully")
+        self.enter_text(self.ADDRESS_ZIP_FIELD, data["zip"])
+
+        print("Carrier details entered successfully")
 
     def enter_notes(self, notes):
 
@@ -183,12 +217,12 @@ class CarrierPage(BasePage):
         self.click_element(self.SAVE_BUTTON)
         print("Save button clicked")
 
-    def add_payee_code(self, data):
+    def add_carrier(self, data):
 
-        print("\n========== ADD Payee Code ==========")
+        print("\n========== ADD Carrier ==========")
 
         self.click_add()
-        self.enter_payeecode_details(data)
+        self.enter_carrier_details(data)
         # Enter notes when supplied and available on the form.
         if data.get("notes"):
             note_elements = self.driver.find_elements(
@@ -200,13 +234,13 @@ class CarrierPage(BasePage):
 
         self.click_save()
 
-        print("Payee Code added successfully")
+        print("Carrier added successfully")
 
-    def verify_payee_code(self, payee_name):
+    def verify_carrier(self, carrier_name):
 
-        print(f"\nVerifying Payee Code: {payee_name}")
+        print(f"\nVerifying Carrier: {carrier_name}")
 
-        record_locator = self.get_record_name_locator(payee_name)
+        record_locator = self.get_record_name_locator(carrier_name)
 
         record = self.wait.until(
             EC.visibility_of_element_located(record_locator)
@@ -214,19 +248,19 @@ class CarrierPage(BasePage):
 
         actual_name = record.text.strip()
 
-        assert actual_name.upper() == payee_name.upper(), (
-            f"Payee Code verification failed. "
-            f"Expected: {payee_name.upper()}, "
+        assert actual_name.upper() == carrier_name.upper(), (
+            f"Carrier Code verification failed. "
+            f"Expected: {carrier_name.upper()}, "
             f"Actual: {actual_name}"
         )
 
-        print(f"Payee Code verified successfully: {actual_name}")
+        print(f"Carrier verified successfully: {actual_name}")
 
         return True
 
-    def open_payee_code(self, name):
+    def open_carrier(self, name):
 
-        print(f"\nOpening Payee Code: {name}")
+        print(f"\nOpening Carrier: {name}")
 
         self.click_element(
             self.get_record_name_locator(name)
@@ -236,7 +270,7 @@ class CarrierPage(BasePage):
             EC.visibility_of_element_located(self.NAME_FIELD)
         )
 
-        print("Payee Code edit popup opened")
+        print("Carrier edit popup opened")
 
     def click_update(self):
 
@@ -246,28 +280,28 @@ class CarrierPage(BasePage):
 
         print("Update button clicked")
 
-    def update_payee_code(self, old_name, updated_data):
+    def update_carrier(self, old_name, updated_data):
 
-        print("\n========== UPDATE Payee Code==========")
+        print("\n========== UPDATE Carrier==========")
 
-        self.open_payee_code(old_name)
+        self.open_carrier(old_name)
         # Update Notes
         if updated_data.get("notes"):
             self.enter_notes(updated_data["notes"])
 
         # Update remaining fields
-        self.enter_payeecode_details(updated_data)
+        self.enter_carrier_details(updated_data)
 
         # Save changes
         self.click_update()
 
-        print("Payee Code updated successfully")
+        print("Carrier updated successfully")
 
-    def delete_payee_code(self, name):
+    def delete_carrier(self, name):
 
-        print("\n========== DELETE Payee Code ==========")
+        print("\n========== DELETE Carrier ==========")
 
-        print(f"Deleting Payee Code: {name}")
+        print(f"Deleting Carrier: {name}")
 
         row = self.wait.until(EC.visibility_of_element_located(self.get_record_locator(name))
         )
@@ -282,17 +316,15 @@ class CarrierPage(BasePage):
 
         print("Delete confirmation clicked")
 
-    # --------------------------------
     # VERIFY DELETED RECORD
-    # --------------------------------
 
-    def verify_payee_code_deleted(self, name):
+    def verify_carrier_deleted(self, name):
 
-        print(f"\nVerifying deleted Payee Code: {name}")
+        print(f"\nVerifying deleted Carrier: {name}")
 
         self.wait.until(EC.invisibility_of_element_located(self.get_record_locator(name))
         )
 
-        print("Payee Codedeleted successfully")
+        print("Carrier deleted successfully")
 
         return True

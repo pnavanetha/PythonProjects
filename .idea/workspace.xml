@@ -5,13 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0aa8bd63-f742-4eda-808f-c4da6f63f7cd" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/pages/agent_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/carrier_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/test_agent.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/test_carrier.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/logs/automation.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/automation.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/payee_code_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/pages/payee_code_page.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/agent_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/pages/agent_page.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/carrier_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/pages/carrier_page.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/utilities/dynamic_data.py" beforeDir="false" afterPath="$PROJECT_DIR$/utilities/dynamic_data.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />

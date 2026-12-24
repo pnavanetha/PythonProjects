@@ -28,6 +28,18 @@ class DynamicData:
     @staticmethod
     def generate_fax():
         return fake.numerify(text="9#########")
+    @staticmethod
+    def generate_statedomicile():
+        return fake.sentence(nb_words=2)
+    @staticmethod
+    def generate_groupcode():
+        return fake.numerify(text="51###")
+    @staticmethod
+    def generate_feinnumber():
+        return fake.numerify(text="6#########")
+    @staticmethod
+    def generate_website():
+        return fake.url()
 
     @staticmethod
     def generate_ext():
@@ -178,4 +190,13 @@ class DynamicData:
     def carrier_data():
         return {
             "name": DynamicData.generate_unique_name("Carrier"),
+            "statedomicile": DynamicData.generate_statedomicile(),
+            "groupcode": DynamicData.generate_groupcode(),
+            "websiteaddress": DynamicData.generate_website(),
+            "phone": DynamicData.generate_phone(),
+            "address": DynamicData.generate_address(),
+            "city": DynamicData.generate_city(),
+            "state": DynamicData.generate_state(),
+            "zip": DynamicData.generate_zip(),
+            "note": DynamicData.generate_notes(),
         }
