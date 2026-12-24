@@ -153,3 +153,90 @@
 2026-12-21 19:26:04,250 | INFO | test_all_masters_navigations | Successfully opened: Unmatched Processing
 2026-12-21 19:26:04,252 | INFO | test_all_masters_navigations | Opening master: User Code
 2026-12-21 19:26:04,527 | INFO | test_all_masters_navigations | Successfully opened: User Code
+2026-12-22 13:59:18,134 | INFO | test_all_masters_navigations | Opening master: Account Producer/Service Representative
+2026-12-22 13:59:19,126 | INFO | test_all_masters_navigations | Successfully opened: Account Producer/Service Representative
+2026-12-22 13:59:19,132 | INFO | test_all_masters_navigations | Opening master: Agent of Record
+2026-12-22 13:59:19,586 | INFO | test_all_masters_navigations | Successfully opened: Agent of Record
+2026-12-22 13:59:19,588 | INFO | test_all_masters_navigations | Opening master: Agents
+2026-12-22 13:59:20,094 | INFO | test_all_masters_navigations | Successfully opened: Agents
+2026-12-22 13:59:20,101 | INFO | test_all_masters_navigations | Opening master: BIC Timing Cycle
+2026-12-22 13:59:21,593 | INFO | test_all_masters_navigations | Successfully opened: BIC Timing Cycle
+2026-12-22 13:59:21,594 | INFO | test_all_masters_navigations | Opening master: Carrier
+2026-12-22 13:59:22,253 | INFO | test_all_masters_navigations | Successfully opened: Carrier
+2026-12-22 13:59:22,255 | INFO | test_all_masters_navigations | Opening master: Deficiency Cycle
+2026-12-22 13:59:22,808 | INFO | test_all_masters_navigations | Successfully opened: Deficiency Cycle
+2026-12-22 13:59:22,811 | INFO | test_all_masters_navigations | Opening master: Document Type
+2026-12-22 13:59:23,671 | INFO | test_all_masters_navigations | Successfully opened: Document Type
+2026-12-22 13:59:23,673 | INFO | test_all_masters_navigations | Opening master: Dropdown Master
+2026-12-22 13:59:24,339 | INFO | test_all_masters_navigations | Successfully opened: Dropdown Master
+2026-12-22 13:59:24,341 | INFO | test_all_masters_navigations | Opening master: Email Configuration
+2026-12-22 13:59:24,866 | INFO | test_all_masters_navigations | Successfully opened: Email Configuration
+2026-12-22 13:59:24,868 | INFO | test_all_masters_navigations | Opening master: Generic Collateral Codes
+2026-12-22 13:59:25,315 | INFO | test_all_masters_navigations | Successfully opened: Generic Collateral Codes
+2026-12-22 13:59:25,317 | INFO | test_all_masters_navigations | Opening master: Insurance Entry Order
+2026-12-22 13:59:25,925 | INFO | test_all_masters_navigations | Successfully opened: Insurance Entry Order
+2026-12-22 13:59:25,926 | INFO | test_all_masters_navigations | Opening master: Insurance Types
+2026-12-22 13:59:26,604 | INFO | test_all_masters_navigations | Successfully opened: Insurance Types
+2026-12-22 13:59:26,606 | INFO | test_all_masters_navigations | Opening master: Item Timing Cycle
+2026-12-22 13:59:27,158 | INFO | test_all_masters_navigations | Successfully opened: Item Timing Cycle
+2026-12-22 13:59:27,160 | INFO | test_all_masters_navigations | Opening master: Jobs Queue Department Mapping
+2026-12-22 13:59:27,765 | INFO | test_all_masters_navigations | Successfully opened: Jobs Queue Department Mapping
+2026-12-22 13:59:27,767 | INFO | test_all_masters_navigations | Opening master: MoveToBucket
+2026-12-22 13:59:28,241 | INFO | test_all_masters_navigations | Successfully opened: MoveToBucket
+2026-12-22 13:59:28,242 | INFO | test_all_masters_navigations | Opening master: Notice Template
+2026-12-22 13:59:28,738 | INFO | test_all_masters_navigations | Successfully opened: Notice Template
+2026-12-22 13:59:28,740 | INFO | test_all_masters_navigations | Opening master: Payee Code
+2026-12-22 13:59:29,277 | INFO | test_all_masters_navigations | Successfully opened: Payee Code
+2026-12-22 13:59:29,280 | INFO | test_all_masters_navigations | Opening master: Processor Alerts
+2026-12-22 13:59:30,067 | INFO | test_all_masters_navigations | Successfully opened: Processor Alerts
+2026-12-22 13:59:30,069 | INFO | test_all_masters_navigations | Opening master: Property Types
+2026-12-22 13:59:30,571 | INFO | test_all_masters_navigations | Successfully opened: Property Types
+2026-12-22 13:59:30,573 | INFO | test_all_masters_navigations | Opening master: RatingBalanceCriteria
+2026-12-22 13:59:30,952 | INFO | test_all_masters_navigations | Successfully opened: RatingBalanceCriteria
+2026-12-22 13:59:30,954 | INFO | test_all_masters_navigations | Opening master: Unmatched Processing
+2026-12-22 13:59:31,305 | INFO | test_all_masters_navigations | Successfully opened: Unmatched Processing
+2026-12-22 13:59:31,307 | INFO | test_all_masters_navigations | Opening master: User Code
+2026-12-22 13:59:31,677 | INFO | test_all_masters_navigations | Successfully opened: User Code
+2026-12-24 15:35:51,795 | INFO | test_all_masters_navigations | Opening master: Account Producer/Service Representative
+2026-12-24 15:35:52,392 | INFO | test_all_masters_navigations | Successfully opened: Account Producer/Service Representative
+2026-12-24 15:35:52,394 | INFO | test_all_masters_navigations | Opening master: Agent of Record
+2026-12-24 15:35:52,726 | INFO | test_all_masters_navigations | Successfully opened: Agent of Record
+2026-12-24 15:35:52,733 | INFO | test_all_masters_navigations | Opening master: Agents
+2026-12-24 15:35:53,013 | INFO | test_all_masters_navigations | Successfully opened: Agents
+2026-12-24 15:35:53,014 | INFO | test_all_masters_navigations | Opening master: BIC Timing Cycle
+2026-12-24 15:35:54,182 | INFO | test_all_masters_navigations | Successfully opened: BIC Timing Cycle
+2026-12-24 15:35:54,184 | INFO | test_all_masters_navigations | Opening master: Carrier
+2026-12-24 15:35:54,608 | INFO | test_all_masters_navigations | Successfully opened: Carrier
+2026-12-24 15:35:54,610 | INFO | test_all_masters_navigations | Opening master: Deficiency Cycle
+2026-12-24 15:35:54,998 | INFO | test_all_masters_navigations | Successfully opened: Deficiency Cycle
+2026-12-24 15:35:55,000 | INFO | test_all_masters_navigations | Opening master: Document Type
+2026-12-24 15:35:55,468 | INFO | test_all_masters_navigations | Successfully opened: Document Type
+2026-12-24 15:35:55,474 | INFO | test_all_masters_navigations | Opening master: Dropdown Master
+2026-12-24 15:35:56,068 | INFO | test_all_masters_navigations | Successfully opened: Dropdown Master
+2026-12-24 15:35:56,071 | INFO | test_all_masters_navigations | Opening master: Email Configuration
+2026-12-24 15:35:56,541 | INFO | test_all_masters_navigations | Successfully opened: Email Configuration
+2026-12-24 15:35:56,543 | INFO | test_all_masters_navigations | Opening master: Generic Collateral Codes
+2026-12-24 15:35:57,033 | INFO | test_all_masters_navigations | Successfully opened: Generic Collateral Codes
+2026-12-24 15:35:57,039 | INFO | test_all_masters_navigations | Opening master: Insurance Entry Order
+2026-12-24 15:35:57,597 | INFO | test_all_masters_navigations | Successfully opened: Insurance Entry Order
+2026-12-24 15:35:57,599 | INFO | test_all_masters_navigations | Opening master: Insurance Types
+2026-12-24 15:35:58,079 | INFO | test_all_masters_navigations | Successfully opened: Insurance Types
+2026-12-24 15:35:58,081 | INFO | test_all_masters_navigations | Opening master: Item Timing Cycle
+2026-12-24 15:35:58,500 | INFO | test_all_masters_navigations | Successfully opened: Item Timing Cycle
+2026-12-24 15:35:58,502 | INFO | test_all_masters_navigations | Opening master: Jobs Queue Department Mapping
+2026-12-24 15:35:59,381 | INFO | test_all_masters_navigations | Successfully opened: Jobs Queue Department Mapping
+2026-12-24 15:35:59,385 | INFO | test_all_masters_navigations | Opening master: MoveToBucket
+2026-12-24 15:36:00,376 | INFO | test_all_masters_navigations | Successfully opened: MoveToBucket
+2026-12-24 15:36:00,378 | INFO | test_all_masters_navigations | Opening master: Notice Template
+2026-12-24 15:36:12,925 | INFO | test_all_masters_navigations | Opening master: Payee Code
+2026-12-24 15:36:23,224 | INFO | test_all_masters_navigations | Successfully opened: Payee Code
+2026-12-24 15:36:23,226 | INFO | test_all_masters_navigations | Opening master: Processor Alerts
+2026-12-24 15:36:23,614 | INFO | test_all_masters_navigations | Successfully opened: Processor Alerts
+2026-12-24 15:36:23,616 | INFO | test_all_masters_navigations | Opening master: Property Types
+2026-12-24 15:36:24,000 | INFO | test_all_masters_navigations | Successfully opened: Property Types
+2026-12-24 15:36:24,002 | INFO | test_all_masters_navigations | Opening master: RatingBalanceCriteria
+2026-12-24 15:36:24,380 | INFO | test_all_masters_navigations | Successfully opened: RatingBalanceCriteria
+2026-12-24 15:36:24,382 | INFO | test_all_masters_navigations | Opening master: Unmatched Processing
+2026-12-24 15:36:24,686 | INFO | test_all_masters_navigations | Successfully opened: Unmatched Processing
+2026-12-24 15:36:24,689 | INFO | test_all_masters_navigations | Opening master: User Code
+2026-12-24 15:36:25,028 | INFO | test_all_masters_navigations | Successfully opened: User Code

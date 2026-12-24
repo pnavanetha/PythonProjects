@@ -81,16 +81,23 @@ class PayeeCodePage(BasePage):
     # --------------------------------
 
     def get_record_locator(self, name):
+
         return (
             By.XPATH,
-            f"//tr[.//*[normalize-space()='{name}']]"
+            f"//tr[.//span[contains(@class,'payeeCode') "
+            f"and translate(normalize-space(.), "
+            f"'abcdefghijklmnopqrstuvwxyz', "
+            f"'ABCDEFGHIJKLMNOPQRSTUVWXYZ')='{name.upper()}']]"
         )
 
     def get_record_name_locator(self, name):
+
         return (
             By.XPATH,
-            f"//tr[.//*[normalize-space()='{name}']]"
-            f"//*[normalize-space()='{name}']"
+            f"//span[contains(@class,'payeeCode') "
+            f"and translate(normalize-space(.), "
+            f"'abcdefghijklmnopqrstuvwxyz', "
+            f"'ABCDEFGHIJKLMNOPQRSTUVWXYZ')='{name.upper()}']"
         )
 
 
@@ -191,26 +198,40 @@ class PayeeCodePage(BasePage):
         print("Payee Code added successfully")
 
     def verify_payee_code(self, payee_name):
+
         print(f"\nVerifying Payee Code: {payee_name}")
 
+        record_locator = self.get_record_name_locator(payee_name)
+
         record = self.wait.until(
-            EC.visibility_of_element_located(
-                (By.XPATH, f"//*[contains(text(), '{payee_name}')]")
-            )
+            EC.visibility_of_element_located(record_locator)
         )
-        assert record.is_displayed(), (
-            f"Payee code '{payee_name}' not verified"
+
+        actual_name = record.text.strip()
+
+        assert actual_name.upper() == payee_name.upper(), (
+            f"Payee Code verification failed. "
+            f"Expected: {payee_name.upper()}, "
+            f"Actual: {actual_name}"
         )
-        print(f"Payee Code verified successfully: {payee_name}")
+
+        print(f"Payee Code verified successfully: {actual_name}")
+
         return True
 
     def open_payee_code(self, name):
 
         print(f"\nOpening Payee Code: {name}")
 
-        self.click_element(self.get_record_name_locator(name))
-        self.wait.until(EC.visibility_of_element_located(self.NAME_FIELD))
-        print("Payee Code edit form opened")
+        self.click_element(
+            self.get_record_name_locator(name)
+        )
+
+        self.wait.until(
+            EC.visibility_of_element_located(self.NAME_FIELD)
+        )
+
+        print("Payee Code edit popup opened")
 
     def click_update(self):
 

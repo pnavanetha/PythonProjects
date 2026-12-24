@@ -153,3 +153,29 @@ class DynamicData:
             "zip": DynamicData.generate_zip(),
             "notes": DynamicData.generate_notes(),
         }
+    @staticmethod
+    def agent_data():
+        return {
+            "phone": DynamicData.generate_phone(),
+            "secondaryphone": DynamicData.generate_phone(),
+            "name": DynamicData.generate_unique_name("Agent"),
+            "contactname": DynamicData.generate_unique_name("Contact"),
+            "email": DynamicData.generate_email(),
+            "fax": DynamicData.generate_fax(),
+            "insurancecompany":DynamicData.generate_unique_name("InsuranceCompany"),
+            "primaryaddress1": DynamicData.generate_address(),
+            "primaryaddress2": DynamicData.generate_address(),
+            "city": DynamicData.generate_city(),
+            "state": DynamicData.generate_state(),
+            "zip": DynamicData.generate_zip(),
+            "secondaryaddress1": DynamicData.generate_address(),
+            "secondaryaddress2": DynamicData.generate_address(),
+            "secondarycity": DynamicData.generate_city(),
+            "secondarystate": DynamicData.generate_state(),
+            "secondaryzip": DynamicData.generate_zip(),
+        }
+    @staticmethod
+    def carrier_data():
+        return {
+            "name": DynamicData.generate_unique_name("Carrier"),
+        }
